@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Smart Retail Assistant</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #e0f7fa, #f1f8e9);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .chat-container {
+      width: 420px;
+      background-color: #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .chat-header {
+      background-color: #007bff;
+      color: white;
+      padding: 20px;
+      font-size: 20px;
+      font-weight: bold;
+      text-align: center;
+    }
+
+    .chat-box {
+      height: 400px;
+      padding: 20px;
+      overflow-y: auto;
+      background-color: #f9f9f9;
+    }
+
+    .message {
+      margin: 10px 0;
+      padding: 10px 15px;
+      border-radius: 20px;
+      max-width: 80%;
+      display: inline-block;
+      font-size: 15px;
+    }
+
+    .user {
+      background-color: #d0e7ff;
+      color: #000;
+      align-self: flex-end;
+      float: right;
+      clear: both;
+    }
+
+    .bot {
+      background-color: #e1f5fe;
+      color: #007bff;
+      align-self: flex-start;
+      float: left;
+      clear: both;
+    }
+
+    .chat-input {
+      display: flex;
+      border-top: 1px solid #ccc;
+      padding: 10px;
+      background-color: #fff;
+    }
+
+    .chat-input input {
+      flex: 1;
+      padding: 10px 15px;
+      font-size: 16px;
+      border: 1px solid #ccc;
+      border-radius: 20px;
+      outline: none;
+    }
+
+    .chat-input button {
+      background-color: #007bff;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      margin-left: 10px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .chat-input button:hover {
+      background-color: #0056b3;
+    }
+  </style>
+</head>
+<body>
+
+<div class="chat-container">
+  <div class="chat-header">Smart Retail Assistant 🤖</div>
+  <div class="chat-box" id="chat-box"></div>
+  <div class="chat-input">
+    <input type="text" id="user-input" placeholder="Ask me something..." onkeydown="if(event.key==='Enter'){ sendMessage(); }">
+    <button onclick="sendMessage()">Send</button>
+  </div>
+</div>
+
+<script>
+  function sendMessage() {
+    const input = document.getElementById("user-input");
+    const message = input.value.trim();
+    if (message === "") return;
+
+    const chatBox = document.getElementById("chat-box");
+
+    // Add user message
+    chatBox.innerHTML += `<div class="message user">You: ${message}</div>`;
+
+    // Bot reply
+    const reply = getBotReply(message);
+    chatBox.innerHTML += `<div class="message bot">Assistant: ${reply}</div>`;
+
+    input.value = "";
+    chatBox.scrollTop = chatBox.scrollHeight;
+  }
+
+  function getBotReply(msg) {
+    const lower = msg.toLowerCase();
+
+    // Greetings and confirmations
+    if (["hi", "hii", "hello"].includes(lower)) return "Hello! How can I assist you today?";
+    if (lower === "ok" || lower === "okay") return "Great! Let me know if you need anything else.";
+
+    // Directions
+    if (lower.includes("checkout")) return "The checkout is located near the main exit on the ground floor.";
+    if (lower.includes("trial room")) return "The trial room is next to the men’s clothing section on the 1st floor.";
+    if (lower.includes("women") || lower.includes("women's dresses")) return "Women’s dresses are in aisle 5, left of the entrance.";
+    if (lower.includes("jackets")) return "Men’s jackets are in aisle 4 near the trial room.";
+    if (lower.includes("shoes")) return "Men's shoes are in aisle 6, right after accessories.";
+    if (lower.includes("electronics")) return "The electronics section is on the 2nd floor next to customer service.";
+    if (lower.includes("kitchen")) return "Kitchen items are in aisle 8 near the home appliances section.";
+
+    // Offers
+    if (lower.includes("offer")) return "Buy 1 Get 1 Free on shirts. 20% off on shoes.";
+    if (lower.includes("discount")) return "Yes! 30% off on winter collection till Sunday.";
+    if (lower.includes("sale")) return "Our seasonal sale includes up to 50% off selected items.";
+
+    // Default fallback
+    return "Sorry, I didn’t understand that. You can ask me about store directions, offers, or product locations!";
+  }
+</script>
+
+</body>
+</html>
